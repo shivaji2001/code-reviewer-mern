@@ -1,11 +1,12 @@
 import { generateContent } from "../services/ai.service.js";
 export async function getReview(req,res) {
-    const prompt=req.query.prompt;
-    if(!prompt)
+    const code=req.body.code;
+    if(!code)
     {
-        return res.status(400).send('Prompt is required')
+        return res.status(400).send('Code is required')
     }
-    console.log(`Our prompt is ${prompt}`);
-    const response=await generateContent(prompt);
+    console.log(`Our prompt is ${code}`);
+    const response=await generateContent(code);
     res.send(response)
 }
+

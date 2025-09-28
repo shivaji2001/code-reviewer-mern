@@ -1,0 +1,281 @@
+/* *{
+ margin: 0%;
+ padding: 0%;
+ box-sizing: border-box;
+}
+
+html,body,#root{
+  height: 100%;
+  width: 100%;
+}
+
+main{
+  height: 100%;
+  width: 100%;
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+}
+ 
+main .left,
+main .right{
+  height: 100%;
+  flex-basis: 50%;
+  border-radius: 0.7rem;
+}
+main .left{
+  background-color: #000000;
+  position: relative;
+}
+
+.left ,
+.code, 
+.code pre,
+.code pre code{
+ height: 100%;
+ width: 100%;
+ margin: 0;
+ border-radius: 0.7rem;
+ background-color: #0c0c0c;
+}
+main .left .review{
+  
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  background-color: rgb(219,219,255);
+  color: #000000;
+  padding: 0.5rem 2rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 0.7rem;
+}
+
+main .right{
+  background-color: #343434;
+  padding: 1rem 2rem;
+  font-size: 1.5rem;
+  overflow: auto;
+} */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 
+
+* {
+  margin: 0%;
+  padding: 0%;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+main {
+  height: 100%;
+  width: 100%;
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+}
+
+main .left,
+main .right {
+  height: 100%;
+  flex-basis: 50%;
+  border-radius: 0.7rem;
+}
+
+main .left {
+  background-color: #000000;
+  position: relative;
+}
+
+.left .code,
+.code pre,
+.code pre code {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  border-radius: 0.7rem;
+  background-color: #0c0c0c;
+}
+
+main .left .review {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  background-color: rgb(219, 219, 255);
+  color: #000000;
+  padding: 0.5rem 2rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 0.7rem;
+}
+
+
+main .right {
+  background-color: #343434;
+  padding: 1rem 2rem;
+  font-size: 1.5rem;
+  overflow: auto;
+} */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Reset & base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  font-family: "Fira Code", "Fira Mono", monospace;
+  background-color: #1e1e2f;
+  color: #e0e0e0;
+}
+
+/* Layout */
+main {
+  height: 100%;
+  width: 100%;
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+}
+
+/* Panels */
+main .left,
+main .right {
+  height: 100%;
+  flex-basis: 50%;
+  border-radius: 0.7rem;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Left Panel (Editor) */
+main .left {
+  background-color: #0f111a;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.left .code,
+.code pre,
+.code pre code {
+  flex-grow: 1;
+  width: 100%;
+  margin: 0;
+  border-radius: 0.7rem;
+  background-color: #0f111a;
+  color: #e6e6e6;
+  padding: 1rem;
+  overflow: auto;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Review Button */
+main .left .review {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  background: linear-gradient(135deg, #6c63ff, #3a3af7);
+  color: #ffffff;
+  padding: 0.6rem 1.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 0.7rem;
+  transition: all 0.2s ease-in-out;
+}
+.review{
+  margin: 5px;
+}
+main .left .review:hover {
+  background: linear-gradient(135deg, #7b74ff, #5656ff);
+  transform: translateY(-2px);
+  box-shadow: 0px 4px 10px rgba(108, 99, 255, 0.5);
+}
+
+/* Right Panel (Review Output) */
+main .right {
+  background-color: #1b1d2a;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-y: auto;
+  border-left: 2px solid #2f3144;
+}
+
+/* Markdown Styling */
+main .right h1,
+main .right h2,
+main .right h3 {
+  color: #ffffff;
+  margin: 1rem 0 0.5rem;
+}
+
+main .right p {
+  margin-bottom: 1rem;
+  color: #d1d1d1;
+}
+
+main .right code {
+  background-color: #2b2d3c;
+  color: #f78c6c;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+main .right pre {
+  background: #0f111a;
+  color: #e6e6e6;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
