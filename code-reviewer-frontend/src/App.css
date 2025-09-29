@@ -72,91 +72,6 @@ main .right{
 
 
 
-
-
-
-
-
-/* 
-
-* {
-  margin: 0%;
-  padding: 0%;
-  box-sizing: border-box;
-}
-
-html,
-body,
-#root {
-  height: 100%;
-  width: 100%;
-}
-
-main {
-  height: 100%;
-  width: 100%;
-  padding: 1.5rem;
-  display: flex;
-  gap: 1rem;
-}
-
-main .left,
-main .right {
-  height: 100%;
-  flex-basis: 50%;
-  border-radius: 0.7rem;
-}
-
-main .left {
-  background-color: #000000;
-  position: relative;
-}
-
-.left .code,
-.code pre,
-.code pre code {
-  height: 100%;
-  width: 100%;
-  margin: 0;
-  border-radius: 0.7rem;
-  background-color: #0c0c0c;
-}
-
-main .left .review {
-  position: absolute;
-  bottom: 1rem;
-  right: 1rem;
-  background-color: rgb(219, 219, 255);
-  color: #000000;
-  padding: 0.5rem 2rem;
-  font-weight: 500;
-  cursor: pointer;
-  user-select: none;
-  border-radius: 0.7rem;
-}
-
-
-main .right {
-  background-color: #343434;
-  padding: 1rem 2rem;
-  font-size: 1.5rem;
-  overflow: auto;
-} */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Reset & base */
 * {
   margin: 0;
@@ -178,7 +93,7 @@ body,
 main {
   height: 100%;
   width: 100%;
-  padding: 1.5rem;
+  padding: 0.3rem;
   display: flex;
   gap: 1rem;
 }
@@ -187,7 +102,7 @@ main {
 main .left,
 main .right {
   height: 100%;
-  flex-basis: 50%;
+  flex-basis: 50%; /* Ensure both sides take 50% width */
   border-radius: 0.7rem;
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -201,6 +116,7 @@ main .left {
   position: relative;
 }
 
+/* Code Editor Styling */
 .left .code,
 .code pre,
 .code pre code {
@@ -216,11 +132,18 @@ main .left {
   line-height: 1.5;
 }
 
-/* Review Button */
-main .left .review {
+/* Button Group Container */
+.button-group {
   position: absolute;
   bottom: 1rem;
   right: 1rem;
+  display: flex;
+  gap: 0.8rem;
+  margin: 5px;
+}
+
+/* Review Button Styling */
+.review {
   background: linear-gradient(135deg, #6c63ff, #3a3af7);
   color: #ffffff;
   padding: 0.6rem 1.8rem;
@@ -230,13 +153,32 @@ main .left .review {
   border-radius: 0.7rem;
   transition: all 0.2s ease-in-out;
 }
-.review{
-  margin: 5px;
-}
-main .left .review:hover {
+
+.review:hover {
   background: linear-gradient(135deg, #7b74ff, #5656ff);
   transform: translateY(-2px);
   box-shadow: 0px 4px 10px rgba(108, 99, 255, 0.5);
+}
+
+/* Clear Button Styling on Left */
+.clear {
+  background: linear-gradient(135deg, #ff6363, #f73a3a);
+  color: white;
+  padding: 0.6rem 1.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 0.7rem;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clear:hover {
+  background: linear-gradient(135deg, #ff7b7b, #ff5656);
+  transform: translateY(-2px);
+  box-shadow: 0px 4px 10px rgba(255, 99, 99, 0.5);
 }
 
 /* Right Panel (Review Output) */
@@ -247,7 +189,34 @@ main .right {
   line-height: 1.6;
   overflow-y: auto;
   border-left: 2px solid #2f3144;
+
+  display: flex;
+  flex-direction: column;
 }
+.review-output {
+  flex-grow: 1;
+  overflow-y: auto;
+}
+.clear-review {
+  background: linear-gradient(135deg, #ff6363, #f73a3a);
+  color: white;
+  padding: 0.5rem 1.6rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 0.7rem;
+  width: fit-content;
+  transition: all 0.2s ease-in-out;
+  margin-top: 1rem;
+  align-self: flex-end;
+}
+
+.clear-review:hover {
+  background: linear-gradient(135deg, #ff7b7b, #ff5656);
+  transform: translateY(-2px);
+  box-shadow: 0px 4px 10px rgba(255, 99, 99, 0.5);
+}
+
 
 /* Markdown Styling */
 main .right h1,
@@ -279,3 +248,4 @@ main .right pre {
   margin-bottom: 1rem;
   font-size: 0.9rem;
 }
+
